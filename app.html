@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر الموردين — مين فاضل له كام ومستحق امتى</title>
+<meta name="description" content="دفتر موردين للمحل: سجّل بضاعة كل مورد واللي دفعته، وشوف الفاضل لكل واحد والمستحق خلال الأسبوع — على جهازك من غير حساب.">
+<style>
+:root{--cream:#f7f2e8;--card:#fff;--ink:#1c1a17;--muted:#6f665a;--accent:#1f6b4f;--num:#a35a24;--line:#e7e0d3;--bad:#a8321f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.top{background:var(--accent);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.top b{font-size:15px}
+.top a{margin-inline-start:auto;color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px}
+h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.panel h2{margin:0 0 14px;font-size:18px}
+.fld{display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:12px}
+.fld>span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select{width:100%;height:44px;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;padding:0 12px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--accent);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 0}
+.actions .btn{width:auto;flex:1;min-width:130px}
+.fld .btn{height:44px;padding:0 16px;font-size:14.5px}
+.err{color:var(--bad);font-size:13px;font-weight:700;margin:2px 0 8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:right;font-size:11.5px;color:var(--muted);font-weight:800;border-bottom:1px solid var(--line);padding:6px 4px}
+td{padding:8px 4px;border-bottom:1px solid #f0ece2;vertical-align:middle}
+td.n{white-space:nowrap;font-weight:800}
+.neg{color:var(--bad)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.box{background:#faf7f0;border-radius:12px;padding:11px 13px}
+.box .l{font-size:12px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.box .v{font-size:19px;font-weight:800}
+.mini{background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--accent);font-weight:800;font-size:12px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.mini.bad{color:var(--bad)}
+.mini.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{color:var(--muted);font-size:14px;margin:6px 0 0}
+.foot{color:var(--muted);font-size:12.5px;margin:26px 0 40px}
+.stmt .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.stmt .head b{font-size:17px}
+.stmt .head span{font-size:13px;color:var(--muted)}
+.tag{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#f1ece0;color:var(--muted)}
+.tag.due{background:#fdece7;color:var(--bad)}
+@media print{.top,.panel,.foot,h1,.sub,.mini,.actions,.stat{display:none!important}.wrap{max-width:none;padding:0}#stmtPanel{border:0;padding:0 8mm}#supPanel,#newPanel,#movePanel{display:none!important}}
+@media (max-width:560px){.stat{grid-template-columns:1fr 1fr}.two,.three{grid-template-columns:1fr}#stmtPanel th,#stmtPanel td{font-size:12px;padding:6px 3px}#stmtPanel .mini{padding:4px 6px;font-size:11px}#stmtPanel td:nth-child(3){white-space:nowrap}}
+</style></head><body>
+<div class="top"><div class="wrap"><b>دفتر الموردين</b><a href="./">الصفحة</a></div></div>
+<div class="wrap">
+<h1>مين فاضل له كام، ومستحق امتى؟</h1>
+<p class="sub">سجّل بضاعة كل مورد واللي دفعته، والدفتر يقولك الفاضل لكل واحد والمستحق خلال الأسبوع — من غير ورق ولا مكالمات تفتكر فيها.</p>
+
+<div class="panel" id="newPanel">
+  <h2>١. مورد جديد</h2>
+  <div class="two">
+    <label class="fld"><span>اسم المورد</span><input id="s-name" placeholder="مثال: مورد قطع غيار"></label>
+    <label class="fld"><span>تليفون (اختياري)</span><input id="s-phone" type="text" inputmode="numeric" placeholder="01xxxxxxxxx"></label>
+  </div>
+  <label class="fld"><span>ملاحظة</span><input id="s-note" placeholder="مثال: بيوصل يوم الأحد"></label>
+  <p class="err" id="s-err"></p>
+  <div class="actions"><button class="btn" id="s-add">ضيف المورد</button></div>
+</div>
+
+<div class="panel" id="movePanel">
+  <h2>٢. حركة جديدة</h2>
+  <div class="two">
+    <label class="fld"><span>المورد</span><select id="m-who"></select></label>
+    <label class="fld"><span>نوع الحركة</span><select id="m-kind"><option value="inv">بضاعة (عليك له)</option><option value="pay">دفعة (دفعت له)</option></select></label>
+  </div>
+  <div class="three">
+    <label class="fld"><span>المبلغ</span><input id="m-amt" type="text" inputmode="numeric" placeholder="1500"></label>
+    <label class="fld"><span>التاريخ</span><input id="m-date" type="date"></label>
+    <label class="fld"><span>الاستحقاق (للبضاعة)</span><input id="m-due" type="date"></label>
+  </div>
+  <label class="fld"><span>ملاحظة</span><input id="m-note" placeholder="مثال: ٤ كراتين زيت"></label>
+  <p class="err" id="m-err"></p>
+  <div class="actions"><button class="btn" id="m-add">ضيف الحركة</button></div>
+</div>
+
+<div class="panel" id="supPanel">
+  <h2>٣. الموردين</h2>
+  <div class="stat">
+    <div class="box"><div class="l">إجمالي عليك</div><div class="v" id="t-total">0</div></div>
+    <div class="box"><div class="l">مستحق خلال ٧ أيام</div><div class="v bad" id="t-due">0</div></div>
+    <div class="box"><div class="l">عدد الموردين</div><div class="v" id="t-count">0</div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>المورد</th><th>عليك له</th><th>مستحق قريب</th><th></th></tr></thead><tbody id="s-rows"></tbody></table></div>
+  <p class="empty" id="s-empty">لسه مفيش موردين. ضيف أول مورد من فوق.</p>
+</div>
+
+<div class="panel" id="stmtPanel">
+  <h2>٤. كشف المورد</h2>
+  <div class="stmt">
+    <div class="head"><b id="k-name">—</b><span id="k-meta"></span></div>
+    <div class="tw"><table><thead><tr><th>التاريخ</th><th>الحركة</th><th>المبلغ</th><th>الرصيد</th><th></th></tr></thead><tbody id="k-rows"></tbody></table></div>
+    <p class="empty" id="k-empty">اختار مورد من الجدول فوق، وهتلاقي حركاته هنا.</p>
+  </div>
+  <div class="actions" id="k-actions" style="display:none">
+    <button class="btn alt" id="k-print">اطبع الكشف</button>
+    <button class="btn alt" id="k-del">امسح المورد</button>
+  </div>
+</div>
+
+<p class="foot">كل حاجة بتتحفظ على جهازك في المتصفح، مفيش سيرفر ولا حساب. خد نسخة بالطباعة آخر كل شهر.</p>
+</div>
+<script>
+var KEY='mowarid-v1';
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');return {sup:s.sup||[],mov:s.mov||[]}}catch(e){return {sup:[],mov:[]}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function val(id){var e=document.getElementById(id);return e?(e.value||'').trim():''}
+function num(x){var s=String(x==null?'':x).replace(/[\u0660-\u0669]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^\d.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function plain(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+function p2(n){return (n<10?'0':'')+n}
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function plusDays(iso,k){var y=Number(iso.slice(0,4)),m=Number(iso.slice(5,7))-1,d=Number(iso.slice(8,10));var t=new Date(y,m,d+k);return t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate())}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function supById(s,id){for(var i=0;i<s.sup.length;i++)if(s.sup[i].id===id)return s.sup[i];return null}
+function movOf(s,sid){return s.mov.filter(function(m){return m.sid===sid}).sort(function(a,b){return a.date<b.date?-1:1})}
+function balOf(s,sid){var t=0;movOf(s,sid).forEach(function(m){t+=(m.kind==='pay'?-m.amt:m.amt)});return Math.round(t*100)/100}
+function dueSoonOf(s,sid){var lim=plusDays(todayISO(),7),t=0;movOf(s,sid).forEach(function(m){if(m.kind==='inv'&&m.due&&m.due<=lim&&m.due>=todayISO())t+=m.amt});return Math.round(t*100)/100}
+var current=null;
+
+function renderSup(){
+  var s=load(),tot=0,due=0;
+  document.getElementById('s-rows').innerHTML=s.sup.map(function(x){
+    var b=balOf(s,x.id),d=dueSoonOf(s,x.id);tot+=b;due+=d;
+    return '<tr><td>'+esc(x.name)+(x.phone?'<div style="font-size:11.5px;color:#6f665a">'+esc(x.phone)+'</div>':'')+'</td>'+
+      '<td class="n'+(b<0?' neg':'')+'">'+plain(b)+'</td><td class="n'+(d>0?' neg':'')+'">'+plain(d)+'</td>'+
+      '<td><button class="mini'+(current===x.id?' solid':'')+'" data-open="'+x.id+'">كشف</button></td></tr>';
+  }).join('');
+  document.getElementById('t-total').textContent=plain(tot);
+  document.getElementById('t-due').textContent=plain(due);
+  document.getElementById('t-count').textContent=s.sup.length;
+  document.getElementById('s-empty').style.display=s.sup.length?'none':'block';
+  var sel=document.getElementById('m-who'),cur=sel.value;
+  sel.innerHTML=s.sup.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join('');
+  if(cur&&supById(load(),cur))sel.value=cur;
+  Array.prototype.forEach.call(document.querySelectorAll('#s-rows [data-open]'),function(b){
+    b.onclick=function(){current=b.getAttribute('data-open');renderSup();renderStmt()};
+  });
+}
+
+function renderStmt(){
+  var s=load(),x=supById(s,current);
+  document.getElementById('k-actions').style.display=x?'flex':'none';
+  if(!x){
+    document.getElementById('k-name').textContent='—';document.getElementById('k-meta').textContent='';
+    document.getElementById('k-rows').innerHTML='';document.getElementById('k-empty').style.display='block';return;
+  }
+  document.getElementById('k-empty').style.display='none';
+  var b=balOf(s,x.id);
+  document.getElementById('k-name').textContent=x.name;
+  document.getElementById('k-meta').textContent='الفاضل له '+plain(b)+(x.phone?' · '+x.phone:'');
+  var run=0;
+  document.getElementById('k-rows').innerHTML=movOf(s,x.id).map(function(m){
+    run+=(m.kind==='pay'?-m.amt:m.amt);
+    var tag=m.kind==='pay'?'<span class="tag">دفعت</span>':'<span class="tag'+(m.due&&m.due<=plusDays(todayISO(),7)?' due':'')+'">بضاعة</span>';
+    return '<tr><td>'+m.date+'</td><td>'+tag+(m.note?'<span style="display:block;font-size:11.5px;color:#6f665a">'+esc(m.note)+'</span>':'')+'</td>'+
+      '<td class="n">'+plain(m.amt)+'</td><td class="n'+(run<0?' neg':'')+'">'+plain(Math.round(run*100)/100)+'</td>'+
+      '<td><button class="mini bad" data-del="'+m.id+'">امسح</button></td></tr>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#k-rows [data-del]'),function(bt){
+    bt.onclick=function(){
+      var s2=load(),id=bt.getAttribute('data-del');
+      s2.mov=s2.mov.filter(function(m){return m.id!==id});save(s2);renderSup();renderStmt();
+    };
+  });
+}
+
+document.getElementById('s-add').onclick=function(){
+  var name=val('s-name'),err=document.getElementById('s-err');
+  if(!name){err.textContent='اكتب اسم المورد الأول.';return}
+  err.textContent='';
+  var s=load();
+  var x={id:'s'+Date.now()+Math.floor(Math.random()*999),name:name,phone:val('s-phone').replace(/[^\d+]/g,''),note:val('s-note')};
+  s.sup.push(x);save(s);
+  document.getElementById('s-name').value='';document.getElementById('s-phone').value='';document.getElementById('s-note').value='';
+  current=x.id;renderSup();renderStmt();
+  var b=this;b.textContent='اتضاف ✓';setTimeout(function(){b.textContent='ضيف المورد'},1200);
+};
+
+document.getElementById('m-add').onclick=function(){
+  var s=load(),err=document.getElementById('m-err');
+  if(!s.sup.length){err.textContent='ضيف مورد الأول.';return}
+  var amt=num(val('m-amt'));
+  if(amt<=0){err.textContent='اكتب المبلغ بالأرقام.';return}
+  err.textContent='';
+  var kind=document.getElementById('m-kind').value;
+  s.mov.push({id:'m'+Date.now()+Math.floor(Math.random()*999),sid:document.getElementById('m-who').value,kind:kind,amt:amt,
+    date:val('m-date')||todayISO(),due:kind==='inv'?(val('m-due')||''):'',note:val('m-note')});
+  save(s);
+  document.getElementById('m-amt').value='';document.getElementById('m-note').value='';
+  renderSup();renderStmt();
+  var b=this;b.textContent='اتضافت ✓';setTimeout(function(){b.textContent='ضيف الحركة'},1200);
+};
+
+document.getElementById('k-print').onclick=function(){window.print()};
+document.getElementById('k-del').onclick=function(){
+  if(!current)return;
+  if(!confirm('تمسح المورد وكل حركاته؟'))return;
+  var s=load();
+  s.sup=s.sup.filter(function(x){return x.id!==current});
+  s.mov=s.mov.filter(function(m){return m.sid!==current});
+  current=null;save(s);renderSup();renderStmt();
+};
+
+(function init(){
+  var d=document.getElementById('m-date');if(!d.value)d.value=todayISO();
+  var u=document.getElementById('m-due');if(!u.value)u.value=plusDays(todayISO(),14);
+  renderSup();renderStmt();
+})();
+</script>
+<script src="license-lite.js"></script>
+<script>Lic.init({product:'mowarid',trialDays:7});</script>
+</body></html>
